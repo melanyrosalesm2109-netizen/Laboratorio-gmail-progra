@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+
+<div class="card">
+    <h1>Dashboard</h1>
+
+    <!-- Imagen de usuario -->
+    <img
+            th:if="${picture != null and !#strings.isEmpty(picture)}"
+            th:src="${picture}"
+            class="avatar"
+            alt="Foto de perfil"
+            referrerpolicy="no-referrer"
+            onerror="this.onerror=null; this.src='https://ui-avatars.com/api/?name=Usuario&background=667eea&color=fff&size=120';"
+    />
+
+    <!-- Imagen por defecto si Google no manda foto -->
+    <img
+            th:if="${picture == null or #strings.isEmpty(picture)}"
+            src="https://ui-avatars.com/api/?name=Usuario&background=667eea&color=fff&size=120"
+            class="avatar"
+            alt="Foto por defecto"
+    />
+
+    <!-- Información del usuario -->
+    <p><strong>Nombre:</strong> <span th:text="${name}">Nombre no disponible</span></p>
+    <p><strong>Email:</strong> <span th:text="${email}">Email no disponible</span></p>
+    <p><strong>Idioma:</strong> <span th:text="${locale}">No disponible</span></p>
+    <p><strong>Hora:</strong> <span th:text="${now}">Hora no disponible</span></p>
+
+    <!-- Logout -->
+    <form th:action="@{/logout}" method="post">
+        <button type="submit">Cerrar sesión</button>
+    </form>
+</div>
+
+</body>
+</html>

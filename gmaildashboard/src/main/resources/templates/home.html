@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Inicio</title>
+
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+
+<div class="card">
+    <h1>Bienvenido</h1>
+
+    <div th:if="${loggedIn}">
+        <p>Hola, <strong th:text="${name}"></strong></p>
+        <a href="/dashboard">Ir al dashboard</a>
+    </div>
+
+    <div th:unless="${loggedIn}">
+        <a href="/login">Iniciar sesión con Google</a>
+    </div>
+</div>
+
+</body>
+</html>
